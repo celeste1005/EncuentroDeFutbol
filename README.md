@@ -32,18 +32,21 @@ En MySQL Workbench abre y ejecuta el archivo `sql/01_resultados_futbol.sql`. Cre
 
 ## 2. Configurar credenciales
 
-Los servicios que persisten datos usan las variables `MYSQL_USER` y `MYSQL_PASSWORD`. El valor predeterminado es `root` con contraseña vacía. Si tu MySQL tiene otra contraseña, configúrala en cada terminal antes de ejecutar el servicio:
+Los servicios usan `root` por defecto y leen la contraseña desde `MYSQL_PASSWORD`. Si MySQL realmente no tiene contraseña, deja la variable sin definir. Si Workbench tiene una contraseña guardada para esa conexión, establece esa clave en cada terminal antes de iniciar los servicios:
+
+- `equipos-service/src/main/resources/application.properties`
+- `encuentros-service/src/main/resources/application.properties`
+- `resultados-service/src/main/resources/application.properties`
 
 ```powershell
-$env:MYSQL_USER = "root"
 $env:MYSQL_PASSWORD = "TU_CLAVE_LOCAL"
 ```
 
-No guardes una contraseña real en los archivos del proyecto. Las variables opcionales `MYSQL_URL` y `EUREKA_URL` permiten cambiar la dirección local predeterminada.
+No compartas ni guardes la clave real en el repositorio. La URL local habilita `allowPublicKeyRetrieval` para que Connector/J pueda autenticar cuentas locales con `caching_sha2_password` cuando SSL no está activo. Usa esa configuración solo para la conexión de desarrollo a `localhost`. La variable opcional `MYSQL_URL` permite cambiar la dirección de MySQL y `EUREKA_URL` la dirección de Eureka.
 
 ## 3. Iniciar las aplicaciones
 
-Abre cinco terminales en la raíz del repositorio. En las tres terminales de servicios de datos, configura las credenciales indicadas arriba. Ejecuta los procesos en este orden y deja cada terminal abierta:
+Abre cinco terminales en la raíz del repositorio. En las terminales de `equipos-service`, `encuentros-service` y `resultados-service`, establece `MYSQL_PASSWORD` si la conexión requiere clave. Ejecuta los procesos en este orden y deja cada terminal abierta:
 
 ```powershell
 .\mvnw.cmd -pl eureka-server spring-boot:run
