@@ -9,7 +9,7 @@ Plataforma académica para registrar y consultar encuentros y resultados de fút
 | `eureka-server` | 8761 | Registro y descubrimiento de aplicaciones |
 | `equipos-service` | 8081 | Registrar y consultar equipos |
 | `encuentros-service` | 8082 | Crear y consultar encuentros; valida los equipos con `equipos-service` |
-| `resultados-service` | 8083 | Registrar y consultar marcadores; valida y finaliza encuentros con `encuentros-service` |
+| `resultados-service` | 8084 | Registrar y consultar marcadores; valida y finaliza encuentros con `encuentros-service` |
 | `api-gateway` | 8080 | Entrada para la interfaz y las APIs; enruta con `lb://` a través de Eureka |
 | MySQL | 3306 | Base de datos local `resultados_futbol` |
 
@@ -127,7 +127,7 @@ Envía `PUT /api/resultados/{encuentroId}`:
 
 La respuesta esperada es `200 OK`. Los goles deben ser enteros no negativos. El encuentro debe existir. Si se corrige un marcador, repetir el `PUT` lo actualiza.
 
-Las rutas directas de los servicios también están disponibles para revisión local: equipos en `8081`, encuentros en `8082` y resultados en `8083`.
+Las rutas directas de los servicios también están disponibles para revisión local: equipos en `8081`, encuentros en `8082` y resultados en `8084`.
 
 ## 5. Postman
 
@@ -152,7 +152,7 @@ SELECT * FROM resultados ORDER BY actualizado_en DESC;
 - **Gateway devuelve 503:** confirma que el servicio de destino esté iniciado y registrado en Eureka.
 - **No se puede crear un encuentro:** los equipos local y visitante deben existir y tener identificadores distintos.
 - **No se puede guardar el marcador:** el encuentro debe existir y el servicio de encuentros debe estar disponible.
-- **El puerto está ocupado:** cierra el proceso que ya usa 8761, 8080, 8081, 8082 o 8083.
+- **El puerto está ocupado:** cierra el proceso que ya usa 8761, 8080, 8081, 8082 o 8084.
 - **Maven Wrapper falla al descargar:** revisa la conexión y vuelve a ejecutar el comando desde la raíz.
 
 ## Evidencias para la exposición
