@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101511">
+  <meta name="description" content="Consulta y registra encuentros de fútbol en ResultadosFutbol.">
+  <title>ResultadosFutbol | Marcadores</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="ResultadosFutbol, inicio">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span>RESULTADOS<span class="brand-light">FUTBOL</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a class="nav-link active" href="#partidos">Partidos</a>
+        <a class="nav-link" href="#administrar">Administrar</a>
+      </nav>
+      <div class="topbar-right">
+        <span class="connection-dot" id="connection-dot"></span>
+        <span class="connection-label" id="connection-label">Conectando</span>
+        <a class="admin-link" href="#administrar">Gestionar <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main id="inicio">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> EL FÚTBOL, EN UN SOLO LUGAR</div>
+          <h1>El partido se vive.<br><span>El resultado queda.</span></h1>
+          <p>Encuentros y marcadores, claros y al día. Sigue la jornada y registra cada resultado.</p>
+          <a class="hero-button" href="#partidos">Ver encuentros <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="hero-ball">RF</div>
+          <div class="hero-stamp">90'<span>+ EL JUEGO</span></div>
+          <div class="hero-spark spark-one">✳</div><div class="hero-spark spark-two">✳</div>
+        </div>
+        <div class="hero-index"><span>01</span> / JORNADA</div>
+      </section>
+
+      <section class="dashboard" id="partidos">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> CENTRO DE PARTIDOS</div>
+            <h2>La jornada <span>de un vistazo.</span></h2>
+          </div>
+          <label class="date-control">FECHA <input type="date" id="filter-date" aria-label="Filtrar encuentros por fecha"></label>
+        </div>
+
+        <div class="stat-row" aria-label="Resumen de partidos">
+          <div class="stat-card"><span class="stat-icon">◷</span><div><strong id="stat-total">—</strong><span>ENCUENTROS</span></div></div>
+          <div class="stat-card"><span class="stat-icon">◉</span><div><strong id="stat-live">—</strong><span>EN JUEGO</span></div></div>
+          <div class="stat-card"><span class="stat-icon">✓</span><div><strong id="stat-finished">—</strong><span>FINALIZADOS</span></div></div>
+          <div class="stat-card"><span class="stat-icon">♧</span><div><strong id="stat-teams">—</strong><span>EQUIPOS</span></div></div>
+        </div>
+
+        <div class="match-toolbar">
+          <div><span class="toolbar-title">Encuentros</span><span class="match-count" id="match-count">CARGANDO</span></div>
+          <div class="filter-pills" role="group" aria-label="Filtrar por estado">
+            <button class="filter-pill selected" data-status="TODOS">Todos</button>
+            <button class="filter-pill" data-status="EN_JUEGO">En juego</button>
+            <button class="filter-pill" data-status="FINALIZADO">Finalizados</button>
+            <button class="filter-pill" data-status="PROGRAMADO">Programados</button>
+          </div>
+        </div>
+        <div class="notice" id="notice" role="status" hidden></div>
+        <div class="match-list" id="match-list" aria-live="polite"></div>
+      </section>
+
+      <section class="manage-section" id="administrar">
+        <div class="section-heading manage-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> PANEL DE GESTIÓN</div>
+            <h2>Arma la jornada.<br><span>Actualiza el marcador.</span></h2>
+          </div>
+          <p class="manage-intro">Registra equipos y encuentros y guarda los resultados desde el mismo panel.</p>
+        </div>
+        <div class="form-grid">
+          <form class="form-card" id="team-form">
+            <div class="form-number">01 / EQUIPOS</div><h3>Nuevo equipo</h3>
+            <label>Nombre del equipo<input name="nombre" maxlength="100" placeholder="Ej. Club Deportivo" required></label>
+            <label>País<input name="pais" maxlength="80" placeholder="Ej. Perú" required></label>
+            <button class="submit-button" type="submit">Registrar equipo <span>＋</span></button>
+          </form>
+          <form class="form-card" id="match-form">
+            <div class="form-number">02 / ENCUENTROS</div><h3>Programar partido</h3>
+            <div class="field-pair">
+              <label>Equipo local<select name="equipoLocalId" required><option value="">Selecciona</option></select></label>
+              <label>Equipo visitante<select name="equipoVisitanteId" required><option value="">Selecciona</option></select></label>
+            </div>
+            <label>Fecha y hora<input name="fechaHora" type="datetime-local" required></label>
+            <button class="submit-button" type="submit">Crear encuentro <span>＋</span></button>
+          </form>
+          <form class="form-card result-form" id="result-form">
+            <div class="form-number">03 / MARCADOR</div><h3>Registrar resultado</h3>
+            <label>Encuentro<select name="encuentroId" id="result-match" required><option value="">Selecciona un encuentro</option></select></label>
+            <div class="score-inputs">
+              <label>Goles local<input name="golesLocal" type="number" min="0" max="99" value="0" required></label>
+              <span>:</span>
+              <label>Goles visitante<input name="golesVisitante" type="number" min="0" max="99" value="0" required></label>
+            </div>
+            <button class="submit-button" type="submit">Guardar marcador <span>↗</span></button>
+          </form>
+        </div>
+        <p class="demo-note"><span>i</span> Los datos ingresados se guardan en MySQL. Esta plataforma no consulta marcadores en vivo.</p>
+      </section>
+    </main>
+    <footer class="footer"><a class="brand footer-brand" href="#inicio"><span class="brand-mark"><span></span><span></span><span></span><span></span></span><span>RESULTADOS<span class="brand-light">FUTBOL</span></span></a><span>MICROSERVICIOS · FÚTBOL · RESULTADOS</span><a href="#inicio">Volver arriba ↑</a></footer>
+  </div>
+</body>
+</html>

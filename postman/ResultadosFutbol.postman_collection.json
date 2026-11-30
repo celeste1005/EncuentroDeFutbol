@@ -1,0 +1,67 @@
+{
+  "info": {
+    "name": "ResultadosFutbol API",
+    "description": "Flujo de equipos, encuentros y resultados a través del API Gateway local.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "equipoLocalId", "value": "" },
+    { "key": "equipoVisitanteId", "value": "" },
+    { "key": "encuentroId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Registrar equipo local",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Equipo Demo Local\",\n  \"pais\": \"Perú\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/equipos"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Equipo creado', () => pm.response.to.have.status(201));", "pm.collectionVariables.set('equipoLocalId', pm.response.json().id);"] } }]
+    },
+    {
+      "name": "2. Registrar equipo visitante",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"Equipo Demo Visitante\",\n  \"pais\": \"Perú\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/equipos"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Equipo creado', () => pm.response.to.have.status(201));", "pm.collectionVariables.set('equipoVisitanteId', pm.response.json().id);"] } }]
+    },
+    {
+      "name": "3. Consultar equipos",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/equipos" }
+    },
+    {
+      "name": "4. Programar encuentro",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"fechaHora\": \"2026-12-01T18:30:00\",\n  \"equipoLocalId\": {{equipoLocalId}},\n  \"equipoVisitanteId\": {{equipoVisitanteId}}\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/encuentros"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Encuentro creado', () => pm.response.to.have.status(201));", "pm.collectionVariables.set('encuentroId', pm.response.json().id);"] } }]
+    },
+    {
+      "name": "5. Consultar encuentros",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/encuentros" }
+    },
+    {
+      "name": "6. Registrar marcador",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"golesLocal\": 2,\n  \"golesVisitante\": 1\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/resultados/{{encuentroId}}"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Marcador guardado', () => pm.response.to.have.status(200));"] } }]
+    },
+    {
+      "name": "7. Consultar resultados",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/resultados" }
+    }
+  ]
+}
